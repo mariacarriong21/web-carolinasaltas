@@ -1,0 +1,19 @@
+HISTORIA, MONUMENTOS Y BELLEZAS: FOTOS Y DATOS
+
+Paginas: historia/historia.html y historia/historia-anio.html
+Hojas del Excel: MONUMENTOS y BELLEZAS
+Todas las rutas de foto se escriben desde la carpeta principal del sitio.
+
+MONUMENTOS: añade o completa una fila con AÑO, TIPO, CATEGORIA, ARTISTA, LEMA,
+PREMIO y FOTO. Usa estas rutas exactas segun el año y el tipo:
+- historia/fotos/monumentos/{año}/monumento-adulto.jpg
+- historia/fotos/monumentos/{año}/monumento-infantil.jpg
+
+BELLEZAS: añade o completa una fila con AÑO, ADULTA, INFANTIL, FOTO ADULTA y
+FOTO INFANTIL. Usa estas rutas:
+- historia/fotos/bellezas/{año}/bellea-adulta.jpg
+- historia/fotos/bellezas/{año}/bellea-infantil.jpg
+
+Formato recomendado: JPG (.jpg). Guarda cada imagen en la ruta anotada en el
+Excel; crea la carpeta del año si todavía no existe. Sin una ruta en la
+columna FOTO, la web mostrara el espacio reservado sin foto.

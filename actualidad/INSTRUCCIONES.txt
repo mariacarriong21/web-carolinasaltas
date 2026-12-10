@@ -1,0 +1,12 @@
+ACTUALIDAD: FOTOS Y DATOS
+
+Pagina: actualidad/representantes.html
+Fotos: actualidad/fotos/
+Hoja del Excel: ACTUALIDAD (columna A = campo, columna B = valor)
+
+Para cambiar una foto, actualiza en el Excel la ruta del campo correspondiente:
+- FOTO BELLEA: actualidad/fotos/bellea-adulta.jpg
+- FOTO BELLEA INFANTIL: actualidad/fotos/bellea-infantil.jpg
+
+Formato recomendado: JPG (.jpg). Usa esos nombres exactos y guarda las fotos
+en actualidad/fotos/. No hace falta cambiar el codigo de la web.

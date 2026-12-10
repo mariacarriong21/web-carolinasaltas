@@ -1,0 +1,16 @@
+DATOS DE COMISIONADOS Y CALENDARIO
+
+Las paginas Comisionados y Calendario leen las hojas correspondientes del
+archivo WEB-CAROLINAS-ALTAS.xlsx.
+
+Hoja COMISIONADOS
+Columnas: COMISION, NOMBRE
+Usa ADULTA o INFANTIL en COMISION, con una persona por fila.
+
+Hoja CALENDARIO
+Columnas: FECHA, ACTO, DESCRIPCION
+Usa una fila por acto. FECHA puede ser una fecha de Excel o texto, por ejemplo
+20/06/2026. Si no se conoce, deja FECHA vacia o escribe Por confirmar.
+
+La pagina Inicio muestra el ano de la hoja ACTUALIDAD. Para que el navegador
+pueda leer el Excel, abre el sitio desde un servidor web local o publicado.

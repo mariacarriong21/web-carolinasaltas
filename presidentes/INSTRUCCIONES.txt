@@ -1,0 +1,14 @@
+PRESIDENTES: FOTOS Y DATOS
+
+Pagina: presidentes/presidentes.html
+Fotos: presidentes/fotos/
+Hoja del Excel: PRESIDENTES
+
+Cada presidente ocupa una fila con PRESIDENCIA, NOMBRE y FOTO. Escribe en FOTO
+la ruta desde la carpeta principal del sitio. Ejemplo:
+presidentes/fotos/juan-gabriel-rodriguez-navalon.jpg
+
+Formato recomendado: JPG (.jpg). El nombre debe ir en minusculas, sin tildes,
+y separar las palabras con guiones. Guarda la imagen en presidentes/fotos/.
+Para la presidencia infantil actual, usa en ACTUALIDAD el campo FOTO PRESIDENTE
+INFANTIL y guarda la imagen en presidentes/fotos/presidente-infantil.jpg.

@@ -1,0 +1,2 @@
+Fotos organizadas en monumentos/{año}/ y bellezas/{año}/. Consulta
+../INSTRUCCIONES.txt para los nombres y las columnas del Excel.

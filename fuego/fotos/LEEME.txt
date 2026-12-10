@@ -1,0 +1,2 @@
+Las fotos se guardan en una subcarpeta por año, por ejemplo fotos/2025/.
+Consulta ../INSTRUCCIONES.txt para rellenar la hoja FUEGO del Excel.

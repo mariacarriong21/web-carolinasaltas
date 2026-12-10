@@ -1,0 +1,13 @@
+FUEGO: FOTOS Y DATOS
+
+Pagina: fuego/hogueras.html
+Fotos: fuego/fotos/{año}/
+Hoja del Excel: FUEGO
+
+Cada persona ocupa una fila con AÑO, NOMBRE, CARGO y FOTO. La columna FOTO
+debe contener la ruta desde la carpeta principal del sitio, por ejemplo:
+fuego/fotos/2025/maria-carrion-garcia.jpg
+
+Usa JPG (.jpg), nombre en minusculas, sin tildes y con guiones. Crea la carpeta
+del año si no existe. Añade la fila y la ruta al Excel y guarda el archivo de
+imagen en la ruta indicada.
