@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <base href="../">
   <meta name="theme-color" content="#101b2c">
+  <link rel="icon" type="image/svg+xml" href="brand.svg">
   <meta name="description" content="Archivo histórico de representantes y monumentos de la Hoguera Carolinas Altas.">
   <title>Historia | Hoguera Carolinas Altas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="historia-anio">
@@ -24,7 +25,13 @@
   <main>
     <section class="page-banner"><div class="container">
       <div class="breadcrumb"><a href="index.html">Inicio</a><span>/</span><a href="historia/historia.html">Historia</a><span>/</span><span data-history-year-breadcrumb>Año</span></div>
-      <div class="eyebrow">Archivo histórico</div><h1 data-history-year-title>Historia</h1>
+      <div class="eyebrow">Archivo histórico</div>
+      <nav class="history-year-navigation" aria-label="Navegación por años">
+        <a data-history-previous href="#" aria-label="Ir al año anterior">← <span>Año anterior</span></a>
+        <strong data-history-year-current>Año</strong>
+        <a data-history-next href="#" aria-label="Ir al año siguiente"><span>Año siguiente</span> →</a>
+      </nav>
+      <h1 data-history-year-title>Historia</h1>
       <p>Representantes y monumentos de Carolinas Altas.</p>
     </div></section>
     <section class="section page-content"><div class="container">

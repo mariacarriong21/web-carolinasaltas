@@ -290,6 +290,22 @@ function renderHistoryYear(container, year, beauties, monuments) {
   });
 }
 
+function renderCurrentMonuments(container, year, monuments) {
+  const currentMonuments = monuments.filter((record) => record["AÃ‘O"] === year);
+  container.replaceChildren();
+  [
+    ["ADULTA", "Monumento adulto"],
+    ["INFANTIL", "Monumento infantil"]
+  ].forEach(([type, label]) => {
+    const record = currentMonuments.find((item) => normalizeHeader(item["TIPO"]) === type);
+    const title = record && isAvailable(record["LEMA"]) ? record["LEMA"] : `${label} pendiente`;
+    const description = record
+      ? [record["CATEGORÃA"], record["ARTISTA"], record["PREMIO"]].filter(isAvailable).join(" Â· ")
+      : "InformaciÃ³n pendiente de completar en el Excel.";
+    appendHistoryPhoto(container, label, title, description, record ? record["FOTO"] : "");
+  });
+}
+
 function renderFireArchive(container, records) {
   container.replaceChildren();
   records
@@ -430,6 +446,13 @@ async function loadSeasonData() {
     }
   });
 
+  const currentMonuments = document.querySelector("[data-current-monuments]");
+  if (currentMonuments) {
+    const seasonYear = document.querySelector("[data-season-year]");
+    if (seasonYear) seasonYear.textContent = year;
+    renderCurrentMonuments(currentMonuments, year, readTable(workbook, "MONUMENTOS"));
+  }
+
   document.querySelectorAll("[data-actualidad-photo]").forEach((element) => {
     const field = element.dataset.actualidadPhoto;
     element.replaceWith(createPhotoFrame(currentData.get(field) || "", field, "actuality-photo-frame"));
@@ -445,11 +468,30 @@ async function loadSeasonData() {
     const year = new URLSearchParams(window.location.search).get("year");
     const beauties = readTable(workbook, "BELLEZAS");
     const monuments = readTable(workbook, "MONUMENTOS");
-    if (!year || !/^\d{4}$/.test(year) || !historyYears(beauties, monuments).includes(year)) {
+    const years = historyYears(beauties, monuments);
+    if (!year || !/^\d{4}$/.test(year) || !years.includes(year)) {
       throw new Error("El año de Historia no existe en el Excel o no es válido.");
     }
 
     renderHistoryYear(historyDetail, year, beauties, monuments);
+    const yearIndex = years.indexOf(year);
+    const currentYearLabel = document.querySelector("[data-history-year-current]");
+    if (currentYearLabel) currentYearLabel.textContent = year;
+    [
+      ["[data-history-previous]", years[yearIndex + 1], "previous"],
+      ["[data-history-next]", years[yearIndex - 1], "next"]
+    ].forEach(([selector, neighborYear, direction]) => {
+      const link = document.querySelector(selector);
+      if (!link) return;
+      if (!neighborYear) {
+        link.hidden = true;
+        link.removeAttribute("href");
+        return;
+      }
+      link.href = `historia/historia-anio.html?year=${encodeURIComponent(neighborYear)}`;
+      link.textContent = direction === "previous" ? `← ${neighborYear}` : `${neighborYear} →`;
+      link.setAttribute("aria-label", `Ir al año ${neighborYear}`);
+    });
     const title = document.querySelector("[data-history-year-title]");
     if (title) title.textContent = `Historia · ${year}`;
     const breadcrumb = document.querySelector("[data-history-year-breadcrumb]");
